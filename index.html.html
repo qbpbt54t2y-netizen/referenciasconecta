@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conecta MX — Prueba Social y Referencias</title>
+<meta name="description" content="Más de 50,000 pedidos entregados. Las pruebas están aquí. Resultados reales para negocios mexicanos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --black: #0a0a0a;
+  --white: #ffffff;
+  --off-white: #f8f7f4;
+  --gray-100: #f2f1ee;
+  --gray-200: #e5e3de;
+  --gray-400: #9e9b94;
+  --gray-600: #6b6860;
+  --red: #7c3aed;
+  --red-dark: #6d28d9;
+  --red-light: #f5f3ff;
+  --green: #16a34a;
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.97);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 0 32px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  backdrop-filter: blur(8px);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 18px; font-weight: 800;
+  letter-spacing: -0.5px; color: var(--black);
+}
+.nav-logo span { color: var(--red); }
+.nav-cta {
+  background: var(--red); color: #fff;
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 600;
+  padding: 10px 22px; border-radius: 6px;
+  text-decoration: none; letter-spacing: 0.3px;
+  transition: background .2s, transform .15s;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--black);
+  padding: 96px 24px 80px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(124,58,237,0.12);
+  border: 1px solid rgba(124,58,237,0.3);
+  color: #a78bfa; font-size: 12px; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 7px 18px; border-radius: 100px; margin-bottom: 28px;
+}
+.hero-badge::before { content: '●'; font-size: 8px; animation: pulse-dot 1.5s ease-in-out infinite; }
+@keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 68px);
+  font-weight: 800; line-height: 1.05;
+  color: #fff; margin-bottom: 20px;
+  letter-spacing: -1.5px;
+}
+.hero h1 em { color: var(--red); font-style: normal; }
+.hero p {
+  font-size: 17px; color: rgba(255,255,255,0.55);
+  max-width: 480px; margin: 0 auto 40px; line-height: 1.65;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--red); color: #fff;
+  font-size: 15px; font-weight: 700;
+  padding: 18px 40px; border-radius: 8px;
+  text-decoration: none; letter-spacing: 0.3px;
+  transition: background .2s, transform .2s, box-shadow .2s;
+  box-shadow: 0 0 0 0 rgba(124,58,237,0.4);
+}
+.hero-cta:hover {
+  background: var(--red-dark); transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(124,58,237,0.35);
+}
+.hero-cta svg { width: 16px; height: 16px; }
+
+/* ─── STATS BAR ─── */
+.stats-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  display: flex; flex-wrap: wrap; justify-content: center;
+}
+.stat-item {
+  flex: 1; min-width: 140px; max-width: 240px;
+  padding: 28px 20px; text-align: center;
+  border-right: 1px solid var(--gray-200);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 36px; font-weight: 800;
+  color: var(--black); display: block; letter-spacing: -1px;
+  line-height: 1;
+}
+.stat-num span { color: var(--red); }
+.stat-label {
+  font-size: 11px; color: var(--gray-400);
+  letter-spacing: 1.5px; text-transform: uppercase;
+  margin-top: 6px; display: block;
+}
+
+/* ─── SECTION SHARED ─── */
+.section { padding: 88px 24px; }
+.section-inner { max-width: 1000px; margin: 0 auto; }
+.tag {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--red);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 800; line-height: 1.1;
+  letter-spacing: -1px; color: var(--black);
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 16px; color: var(--gray-600);
+  line-height: 1.7; max-width: 540px;
+}
+
+/* ─── CASO DE ÉXITO ─── */
+.caso-section {
+  background: var(--black);
+  padding: 88px 24px;
+  position: relative; overflow: hidden;
+}
+.caso-section::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+}
+.caso-inner {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+}
+.caso-text .tag { color: #a78bfa; }
+.caso-text .section-title { color: #fff; }
+.caso-text .section-sub { color: rgba(255,255,255,0.5); margin-bottom: 32px; }
+.caso-quote {
+  border-left: 3px solid var(--red);
+  padding-left: 20px; margin-bottom: 32px;
+}
+.caso-quote p {
+  font-size: 15px; color: rgba(255,255,255,0.7);
+  line-height: 1.7; font-style: italic;
+}
+.btn-outline-white {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent; color: #fff;
+  font-size: 14px; font-weight: 700;
+  padding: 14px 28px; border-radius: 7px;
+  text-decoration: none; letter-spacing: 0.3px;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  transition: border-color .2s, background .2s;
+}
+.btn-outline-white:hover { border-color: var(--red); background: rgba(230,48,39,0.1); }
+.caso-img-wrap {
+  position: relative;
+}
+.caso-img-frame {
+  border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: #1a1a1a;
+  aspect-ratio: 9/16; max-width: 280px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.caso-img-frame img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.caso-img-placeholder {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  color: rgba(255,255,255,0.2); text-align: center; padding: 24px;
+}
+.caso-img-placeholder svg { width: 48px; height: 48px; }
+.caso-img-placeholder p { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+.caso-badge-100k {
+  position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%);
+  background: var(--red); color: #fff;
+  font-family: var(--font-display); font-size: 13px; font-weight: 800;
+  padding: 8px 20px; border-radius: 100px; white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+}
+
+/* ─── BENEFICIOS ─── */
+.beneficios-section { background: var(--off-white); padding: 72px 24px; }
+.beneficios-grid {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+  margin-top: 0;
+}
+.ben-card {
+  background: #fff; border: 1px solid var(--gray-200);
+  border-radius: 14px; padding: 32px 28px;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.ben-card:hover {
+  border-color: var(--red); transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.07);
+}
+.ben-icon {
+  width: 48px; height: 48px; background: var(--red-light);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 18px;
+}
+.ben-title {
+  font-family: var(--font-display); font-size: 17px; font-weight: 700;
+  color: var(--black); margin-bottom: 8px; letter-spacing: -0.3px;
+}
+.ben-desc { font-size: 14px; color: var(--gray-600); line-height: 1.65; }
+
+/* ─── COMUNIDAD / UGC ─── */
+.ugc-section { background: var(--white); padding: 88px 24px; }
+.ugc-inner { max-width: 1000px; margin: 0 auto; }
+.ugc-header { margin-bottom: 48px; }
+.ugc-carousel-wrap { position: relative; }
+.ugc-track-outer { overflow: hidden; }
+.ugc-track {
+  display: flex; gap: 16px;
+  transition: transform .4s cubic-bezier(.4,0,.2,1);
+}
+.ugc-card {
+  flex: 0 0 calc(20% - 13px);
+  background: var(--gray-100); border: 1px solid var(--gray-200);
+  border-radius: 14px; overflow: hidden;
+  aspect-ratio: 9/16; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color .2s, transform .2s;
+}
+.ugc-card:hover { border-color: var(--red); transform: scale(1.02); }
+.ugc-card video { width: 100%; height: 100%; object-fit: cover; }
+.ugc-placeholder {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  color: var(--gray-400); text-align: center; padding: 20px;
+}
+.ugc-placeholder svg { width: 36px; height: 36px; }
+.ugc-placeholder span { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+.ugc-badge {
+  position: absolute; top: 10px; left: 10px;
+  background: rgba(22,163,74,0.9); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 100px;
+}
+.ugc-num {
+  position: absolute; bottom: 10px; right: 10px;
+  background: rgba(0,0,0,0.6); color: #fff;
+  font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 100px;
+}
+.carousel-nav {
+  display: flex; align-items: center; justify-content: space-between; margin-top: 24px;
+}
+.carousel-dots { display: flex; gap: 8px; }
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gray-200); cursor: pointer;
+  transition: background .2s, width .2s; border: none;
+}
+.dot.active { background: var(--red); width: 24px; border-radius: 4px; }
+.carousel-arrows { display: flex; gap: 8px; }
+.arr-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--white); border: 1.5px solid var(--gray-200);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--black); transition: border-color .2s, background .2s;
+}
+.arr-btn:hover { border-color: var(--red); background: var(--red-light); }
+.arr-btn svg { width: 16px; height: 16px; }
+
+/* ─── CASOS SIMULADOS ─── */
+.casos-section { background: var(--off-white); padding: 88px 24px; }
+.casos-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 20px; margin-top: 48px; max-width: 1000px; margin-left: auto; margin-right: auto;
+}
+.caso-card {
+  background: #fff; border: 1px solid var(--gray-200);
+  border-radius: 16px; overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.caso-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.09); }
+.caso-card-header {
+  padding: 16px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.caso-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--gray-100); display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.caso-handle { font-size: 13px; font-weight: 700; color: var(--black); }
+.caso-type { font-size: 11px; color: var(--gray-400); margin-top: 1px; }
+.caso-stats {
+  padding: 16px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; border-bottom: 1px solid var(--gray-100);
+}
+.caso-stat-box { text-align: center; }
+.caso-stat-before {
+  font-size: 11px; color: var(--gray-400); letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.caso-stat-val-before {
+  font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--gray-400);
+}
+.caso-stat-after {
+  font-size: 11px; color: var(--green); letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.caso-stat-val-after {
+  font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--green);
+}
+.caso-card-footer {
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--gray-400);
+}
+.caso-card-footer span { color: var(--green); font-weight: 700; }
+
+/* ─── TESTIMONIOS ─── */
+.testimonios-section { background: var(--white); padding: 88px 24px; }
+.testi-header { max-width: 1000px; margin: 0 auto 48px; }
+.testi-rating {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  margin-top: 24px;
+}
+.stars { color: #f59e0b; font-size: 20px; letter-spacing: 2px; }
+.testi-rating-num {
+  font-family: var(--font-display); font-size: 32px; font-weight: 800; color: var(--black);
+}
+.testi-rating-label { font-size: 14px; color: var(--gray-400); }
+.testi-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.testi-pill {
+  background: var(--off-white); border: 1px solid var(--gray-200);
+  font-size: 12px; font-weight: 600; color: var(--gray-600);
+  padding: 6px 14px; border-radius: 100px;
+}
+.testi-grid {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+}
+
+/* WhatsApp card */
+.testi-wa {
+  background: #ece5dd; border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.testi-wa-header {
+  background: #075e54; padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.wa-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.wa-name { font-size: 14px; font-weight: 700; color: #fff; }
+.wa-status { font-size: 11px; color: rgba(255,255,255,0.6); }
+.wa-verified {
+  margin-left: auto; background: rgba(255,255,255,0.15);
+  font-size: 10px; font-weight: 700; color: #fff; letter-spacing: 1px;
+  padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+}
+.testi-wa-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.wa-msg-them {
+  background: #fff; border-radius: 0 12px 12px 12px;
+  padding: 10px 14px; max-width: 85%; font-size: 13px;
+  color: var(--black); line-height: 1.5;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+.wa-msg-us {
+  background: #d9fdd3; border-radius: 12px 0 12px 12px;
+  padding: 10px 14px; max-width: 85%; font-size: 13px;
+  color: var(--black); line-height: 1.5; align-self: flex-end;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+.wa-time { font-size: 10px; color: rgba(0,0,0,0.4); margin-top: 4px; text-align: right; }
+
+/* Instagram card */
+.testi-ig {
+  background: #fff; border: 1px solid var(--gray-200); border-radius: 16px; overflow: hidden;
+}
+.ig-header {
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.ig-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+  display: flex; align-items: center; justify-content: center; font-size: 15px;
+}
+.ig-handle { font-size: 13px; font-weight: 700; color: var(--black); }
+.ig-location { font-size: 11px; color: var(--gray-400); }
+.ig-verified {
+  margin-left: auto; background: var(--off-white);
+  font-size: 10px; font-weight: 700; color: var(--green); letter-spacing: 1px;
+  padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+}
+.ig-img-placeholder {
+  height: 180px; background: var(--gray-100);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray-400); font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+}
+.ig-actions {
+  padding: 12px 16px 8px;
+  display: flex; gap: 14px; font-size: 18px;
+}
+.ig-likes { padding: 0 16px 6px; font-size: 13px; font-weight: 700; color: var(--black); }
+.ig-caption { padding: 0 16px 16px; font-size: 13px; color: var(--black); line-height: 1.55; }
+.ig-caption strong { font-weight: 700; }
+
+/* Facebook card */
+.testi-fb {
+  background: #fff; border: 1px solid var(--gray-200); border-radius: 16px; overflow: hidden;
+}
+.fb-header {
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.fb-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #1877f2; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: #fff; font-weight: 700;
+}
+.fb-name { font-size: 14px; font-weight: 700; color: var(--black); }
+.fb-meta { font-size: 11px; color: var(--gray-400); }
+.fb-body { padding: 0 16px 14px; font-size: 13px; color: var(--black); line-height: 1.65; }
+.fb-reactions {
+  padding: 10px 16px;
+  border-top: 1px solid var(--gray-100); border-bottom: 1px solid var(--gray-100);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: var(--gray-400);
+}
+.fb-reaction-icons { font-size: 16px; }
+.fb-actions {
+  padding: 8px 16px; display: flex; gap: 6px;
+}
+.fb-action-btn {
+  flex: 1; padding: 7px; border-radius: 6px; border: none;
+  background: transparent; font-size: 12px; font-weight: 600; color: var(--gray-600);
+  cursor: pointer; transition: background .15s;
+}
+.fb-action-btn:hover { background: var(--off-white); }
+
+/* ─── URGENCY STRIP ─── */
+.urgency-strip {
+  background: var(--black); padding: 18px 24px;
+  text-align: center;
+}
+.urgency-strip p {
+  font-size: 14px; color: rgba(255,255,255,0.8); letter-spacing: 0.3px;
+}
+.urgency-strip strong { color: var(--red); }
+.live-counter { display: inline-block; animation: flicker 3s ease-in-out infinite; }
+@keyframes flicker { 0%,100%{opacity:1} 50%{opacity:0.7} }
+
+/* ─── REFERENCIAS ─── */
+.refs-section { background: var(--off-white); padding: 88px 24px; }
+.refs-inner { max-width: 1100px; margin: 0 auto; }
+.refs-header-row {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  flex-wrap: wrap; gap: 20px; margin-bottom: 40px;
+}
+.refs-counter {
+  font-size: 13px; color: var(--gray-400);
+  background: #fff; border: 1px solid var(--gray-200);
+  padding: 8px 16px; border-radius: 100px;
+}
+.refs-counter strong { color: var(--black); }
+.refs-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 10px;
+}
+.ref-card {
+  background: #fff; border: 1px solid var(--gray-200); border-radius: 10px;
+  overflow: hidden; aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: border-color .2s, transform .15s, box-shadow .2s;
+}
+.ref-card:hover {
+  border-color: var(--red); transform: scale(1.03);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+.ref-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ref-placeholder {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--gray-200);
+}
+.ref-placeholder svg { width: 28px; height: 28px; }
+.ref-placeholder span { font-size: 10px; letter-spacing: 1px; color: var(--gray-400); text-transform: uppercase; }
+.load-more-btn {
+  display: block; margin: 36px auto 0;
+  background: transparent; border: 1.5px solid var(--black);
+  color: var(--black); font-family: var(--font-body);
+  font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  padding: 14px 36px; border-radius: 7px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.load-more-btn:hover { background: var(--black); color: #fff; }
+
+/* ─── FAQ ─── */
+.faq-section { background: var(--white); padding: 88px 24px; }
+.faq-inner { max-width: 700px; margin: 0 auto; }
+.faq-list { margin-top: 48px; }
+.faq-item {
+  border-bottom: 1px solid var(--gray-200); padding: 22px 0;
+}
+.faq-q {
+  font-size: 15px; font-weight: 700; color: var(--black);
+  cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; user-select: none; line-height: 1.4;
+}
+.faq-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--gray-100); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background .2s, transform .25s;
+  color: var(--black);
+}
+.faq-item.open .faq-icon { background: var(--red); color: #fff; transform: rotate(45deg); }
+.faq-a {
+  font-size: 14px; color: var(--gray-600); line-height: 1.75;
+  max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .3s;
+}
+.faq-item.open .faq-a { max-height: 300px; padding-top: 14px; }
+
+/* ─── CTA FINAL ─── */
+.cta-section {
+  background: var(--black); padding: 96px 24px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(124,58,237,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-section .tag { color: #a78bfa; position: relative; z-index: 1; }
+.cta-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 56px); font-weight: 800;
+  color: #fff; line-height: 1.05; letter-spacing: -1.5px;
+  margin-bottom: 16px; position: relative; z-index: 1;
+}
+.cta-section h2 em { color: var(--red); font-style: normal; }
+.cta-section p {
+  font-size: 16px; color: rgba(255,255,255,0.5);
+  margin-bottom: 40px; max-width: 440px; margin-left: auto; margin-right: auto;
+  line-height: 1.65; position: relative; z-index: 1;
+}
+.cta-btns {
+  display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.btn-wa {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #25d366; color: #fff;
+  font-size: 15px; font-weight: 700;
+  padding: 18px 36px; border-radius: 8px; text-decoration: none;
+  transition: background .2s, transform .2s, box-shadow .2s;
+  box-shadow: 0 0 0 0 rgba(37,211,102,0.4);
+}
+.btn-wa:hover {
+  background: #1eb955; transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(37,211,102,0.35);
+}
+.btn-store {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent; color: #fff;
+  font-size: 14px; font-weight: 600;
+  padding: 16px 28px; border-radius: 8px; text-decoration: none;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  transition: border-color .2s, background .2s;
+}
+.btn-store:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+.cta-micro {
+  font-size: 12px; color: rgba(255,255,255,0.3);
+  margin-top: 20px; position: relative; z-index: 1;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: #050505; padding: 28px 24px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  border-top: 1px solid #111;
+}
+.footer-logo { font-family: var(--font-display); font-size: 15px; font-weight: 800; color: rgba(255,255,255,0.3); }
+.footer-logo span { color: var(--red); opacity: 0.6; }
+footer p { font-size: 12px; color: #333; letter-spacing: 0.5px; }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.94); z-index: 200;
+  align-items: center; justify-content: center; padding: 40px 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal-img {
+  max-width: 90vw; max-height: 85vh;
+  border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);
+  object-fit: contain;
+}
+.modal-close {
+  position: fixed; top: 20px; right: 20px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  color: #fff; width: 42px; height: 42px; border-radius: 50%;
+  cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center;
+  z-index: 201; transition: background .2s;
+}
+.modal-close:hover { background: var(--red); border-color: var(--red); }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  .caso-inner { grid-template-columns:1fr; gap:40px; }
+  .caso-img-frame { max-width:220px; }
+  .beneficios-grid { grid-template-columns:1fr; }
+  .testi-grid { grid-template-columns:1fr; }
+  .ugc-card { flex: 0 0 calc(60% - 12px); }
+  .stats-bar .stat-item { min-width:50%; border-right:none; border-bottom:1px solid var(--gray-200); }
+  .refs-header-row { flex-direction:column; align-items:flex-start; }
+  .footer { flex-direction:column; text-align:center; }
+}
+@media(max-width:480px){
+  nav { padding: 0 16px; }
+  .nav-cta { font-size:11px; padding:8px 14px; }
+  .refs-grid { grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); }
+}
+
+/* ─── SCROLL ANIMATION ─── */
+.fade-up {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Conecta<span>MX</span></div>
+  <a class="nav-cta" href="https://agenciaconecta.com">Quiero esto para mi negocio →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">+50,000 pedidos entregados</div>
+  <h1>¿Tu competencia ya se<br>ve más grande que <em>tú</em>?</h1>
+  <p>Miles de negocios mexicanos ya tomaron la decisión. Las pruebas están aquí — no pedimos que confíes en nuestra palabra.</p>
+  <a class="hero-cta" href="#referencias">
+    Ver las pruebas
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+  </a>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">+<span>50K</span></span>
+    <span class="stat-label">pedidos entregados</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">3<span>+</span></span>
+    <span class="stat-label">años operando</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">&lt;<span>6h</span></span>
+    <span class="stat-label">tiempo de entrega</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">98<span>%</span></span>
+    <span class="stat-label">clientes satisfechos</span>
+  </div>
+</div>
+
+<!-- CASO DE ÉXITO PROPIO -->
+<div class="caso-section">
+  <div class="caso-inner">
+    <div class="caso-text fade-up">
+      <div class="tag">Nuestro propio caso de éxito</div>
+      <h2 class="section-title" style="color:#fff">Nosotros somos<br>la prueba.</h2>
+      <div class="caso-quote">
+        <p>"Antes de ayudarte a crecer a ti, lo hicimos con nosotros mismos. Si no funcionara, no lo venderíamos."</p>
+      </div>
+      <p class="section-sub" style="margin-bottom:32px">Nuestra propia cuenta supera los 100,000 seguidores. No somos un intermediario anónimo — somos un negocio mexicano real que usa exactamente lo que te ofrece.</p>
+      <a class="btn-outline-white" href="#referencias">
+        Ver referencias de clientes →
+      </a>
+    </div>
+    <div class="caso-img-wrap fade-up">
+      <div class="caso-img-frame">
+        <!-- IMAGEN CUENTA 100K -->
+        <img src="https://drive.google.com/thumbnail?id=1MTamBbCayxEBVlYria54TtRVrVSVGLS8&sz=w800" alt="Cuenta Conecta MX 100K seguidores" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
+      <div class="caso-badge-100k">+100K seguidores</div>
+    </div>
+  </div>
+</div>
+
+<!-- BENEFICIOS -->
+<div class="beneficios-section">
+  <div class="section-inner fade-up" style="text-align:center;margin-bottom:40px">
+    <div class="tag">Por qué elegirnos</div>
+    <h2 class="section-title">Tu éxito, protegido.</h2>
+  </div>
+  <div class="beneficios-grid">
+    <div class="ben-card fade-up">
+      <div class="ben-icon">🔒</div>
+      <div class="ben-title">Tu cuenta intocable</div>
+      <div class="ben-desc">Jamás pedimos contraseñas ni acceso a tu perfil. Solo necesitamos tu enlace público — nada más. Cero riesgo para tu cuenta.</div>
+    </div>
+    <div class="ben-card fade-up">
+      <div class="ben-icon">🇲🇽</div>
+      <div class="ben-title">Empresa mexicana real</div>
+      <div class="ben-desc">No somos un panel extranjero anónimo. Somos una empresa mexicana con facturación, garantías reales y más de 3 años de historial.</div>
+    </div>
+    <div class="ben-card fade-up">
+      <div class="ben-icon">💬</div>
+      <div class="ben-title">No estás solo</div>
+      <div class="ben-desc">Soporte directo por WhatsApp en español, con personas reales que entienden tu negocio. Cualquier problema, lo resolvemos.</div>
+    </div>
+  </div>
+</div>
+
+<!-- COMUNIDAD UGC -->
+<div class="ugc-section">
+  <div class="ugc-inner">
+    <div class="ugc-header fade-up">
+      <div class="tag">Comunidad Conecta MX</div>
+      <h2 class="section-title">La comunidad que<br>ya está creciendo.</h2>
+      <p class="section-sub">Negocios reales, resultados reales. Esto no es marketing — es lo que dicen nuestros clientes con sus propias palabras.</p>
+    </div>
+    <div class="ugc-carousel-wrap">
+      <div class="ugc-track-outer">
+        <div class="ugc-track" id="ugc-track">
+
+          <!-- VIDEO 1 -->
+          <div class="ugc-card">
+            <div class="ugc-badge">✓ Verificado</div>
+            <video controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover;">
+              <source src="https://i.imgur.com/xukxuTO.mp4" type="video/mp4">
+            </video>
+            <div class="ugc-num">1/4</div>
+          </div>
+
+          <!-- VIDEO 2 -->
+          <div class="ugc-card">
+            <div class="ugc-badge">✓ Verificado</div>
+            <video controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover;">
+              <source src="https://i.imgur.com/kPXh8CO.mp4" type="video/mp4">
+            </video>
+            <div class="ugc-num">2/4</div>
+          </div>
+
+          <!-- VIDEO 3 -->
+          <div class="ugc-card">
+            <div class="ugc-badge">✓ Verificado</div>
+            <video controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover;">
+              <source src="https://i.imgur.com/p12lx1P.mp4" type="video/mp4">
+            </video>
+            <div class="ugc-num">3/4</div>
+          </div>
+
+          <!-- VIDEO 4 -->
+          <div class="ugc-card">
+            <div class="ugc-badge">✓ Verificado</div>
+            <video controls playsinline preload="none" style="width:100%;height:100%;object-fit:cover;">
+              <source src="https://i.imgur.com/YXGtG01.mp4" type="video/mp4">
+            </video>
+            <div class="ugc-num">4/4</div>
+          </div>
+
+        </div>
+      </div>
+      <div class="carousel-nav">
+        <div class="carousel-dots" id="ugc-dots"></div>
+        <div class="carousel-arrows">
+          <button class="arr-btn" onclick="moveUgc(-1)">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg>
+          </button>
+          <button class="arr-btn" onclick="moveUgc(1)">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CASOS SIMULADOS -->
+<div class="casos-section">
+  <div class="section-inner">
+    <div class="fade-up" style="text-align:center">
+      <div class="tag">Casos reales</div>
+      <h2 class="section-title">Negocios como el tuyo<br>que dejaron de verse chiquitos.</h2>
+      <p class="section-sub" style="margin:0 auto">Restaurantes, salones, coaches y tiendas que hoy se ven como las marcas grandes de su ciudad. Identidades protegidas.</p>
+    </div>
+  </div>
+  <div class="casos-grid">
+
+    <div class="caso-card fade-up">
+      <div class="caso-card-header">
+        <div class="caso-avatar">🍲</div>
+        <div>
+          <div class="caso-handle">letys.pozole</div>
+          <div class="caso-type">Restaurante · Guadalajara</div>
+        </div>
+      </div>
+      <div class="caso-stats">
+        <div class="caso-stat-box">
+          <div class="caso-stat-before">Antes</div>
+          <div class="caso-stat-val-before">450</div>
+        </div>
+        <div class="caso-stat-box">
+          <div class="caso-stat-after">Después</div>
+          <div class="caso-stat-val-after">5,400</div>
+        </div>
+      </div>
+      <div class="caso-card-footer">
+        <span>+4,950 seguidores</span> · entrega en 4h
+      </div>
+    </div>
+
+    <div class="caso-card fade-up">
+      <div class="caso-card-header">
+        <div class="caso-avatar">💪</div>
+        <div>
+          <div class="caso-handle">fitcoach.dani</div>
+          <div class="caso-type">Entrenador Personal · CDMX</div>
+        </div>
+      </div>
+      <div class="caso-stats">
+        <div class="caso-stat-box">
+          <div class="caso-stat-before">Antes</div>
+          <div class="caso-stat-val-before">1,200</div>
+        </div>
+        <div class="caso-stat-box">
+          <div class="caso-stat-after">Después</div>
+          <div class="caso-stat-val-after">24.1K</div>
+        </div>
+      </div>
+      <div class="caso-card-footer">
+        <span>+22,900 seguidores</span> · entrega en 6h
+      </div>
+    </div>
+
+    <div class="caso-card fade-up">
+      <div class="caso-card-header">
+        <div class="caso-avatar">💅</div>
+        <div>
+          <div class="caso-handle">nails.bysofi</div>
+          <div class="caso-type">Salón de belleza · Monterrey</div>
+        </div>
+      </div>
+      <div class="caso-stats">
+        <div class="caso-stat-box">
+          <div class="caso-stat-before">Antes</div>
+          <div class="caso-stat-val-before">800</div>
+        </div>
+        <div class="caso-stat-box">
+          <div class="caso-stat-after">Después</div>
+          <div class="caso-stat-val-after">12.3K</div>
+        </div>
+      </div>
+      <div class="caso-card-footer">
+        <span>+11,500 seguidores</span> · entrega en 5h
+      </div>
+    </div>
+
+    <div class="caso-card fade-up">
+      <div class="caso-card-header">
+        <div class="caso-avatar">👔</div>
+        <div>
+          <div class="caso-handle">streetwear.mx</div>
+          <div class="caso-type">Tienda de ropa · CDMX</div>
+        </div>
+      </div>
+      <div class="caso-stats">
+        <div class="caso-stat-box">
+          <div class="caso-stat-before">Antes</div>
+          <div class="caso-stat-val-before">1,300</div>
+        </div>
+        <div class="caso-stat-box">
+          <div class="caso-stat-after">Después</div>
+          <div class="caso-stat-val-after">11.8K</div>
+        </div>
+      </div>
+      <div class="caso-card-footer">
+        <span>+10,500 seguidores</span> · entrega en 3h
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TESTIMONIOS -->
+<div class="testimonios-section">
+  <div class="testi-header fade-up">
+    <div class="tag">Lo que dicen nuestros clientes</div>
+    <h2 class="section-title">Palabras reales,<br>de negocios reales.</h2>
+    <div class="testi-rating">
+      <span class="stars">★★★★★</span>
+      <span class="testi-rating-num">4.9</span>
+      <span class="testi-rating-label">/ 5.0 · basado en +800 pedidos</span>
+    </div>
+    <div class="testi-pills">
+      <span class="testi-pill">👥 +1,200 negocios atendidos</span>
+      <span class="testi-pill">✓ 98% vuelven por más</span>
+      <span class="testi-pill">⚡ Entrega promedio 2.4h</span>
+    </div>
+  </div>
+  <div class="testi-grid">
+
+    <!-- WhatsApp -->
+    <div class="testi-wa fade-up">
+      <div class="testi-wa-header">
+        <div class="wa-avatar">💇</div>
+        <div>
+          <div class="wa-name">Carlos — Barbería</div>
+          <div class="wa-status">en línea</div>
+        </div>
+        <div class="wa-verified">✓ Verificado</div>
+      </div>
+      <div class="testi-wa-body">
+        <div class="wa-msg-them">
+          Oigan neta funcionó. Ayer una clienta me dijo "vi que tienes muchos seguidores" y agendó cita. Antes ni me pelaban 😂
+          <div class="wa-time">10:42</div>
+        </div>
+        <div class="wa-msg-us">
+          ¡Qué gusto Carlos! Eso es justo lo que buscamos 🙌
+          <div class="wa-time">10:45 ✓✓</div>
+        </div>
+        <div class="wa-msg-them">
+          Si wey, ya no me da pena compartir mi página. Voy por el paquete de likes también 💪
+          <div class="wa-time">10:51</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instagram -->
+    <div class="testi-ig fade-up">
+      <div class="ig-header">
+        <div class="ig-avatar">👩</div>
+        <div>
+          <div class="ig-handle">sofia.boutique</div>
+          <div class="ig-location">Guadalajara, JAL</div>
+        </div>
+        <div class="ig-verified">✓ Real</div>
+      </div>
+      <div class="ig-img-placeholder">Foto del negocio</div>
+      <div class="ig-actions">❤️ 💬 📤</div>
+      <div class="ig-likes">A <strong>nutri_val</strong> y 842 personas más les gusta esto</div>
+      <div class="ig-caption">
+        <strong>sofia.boutique</strong> Les voy a ser honesta: mi tienda tenía 400 seguidores y nadie confiaba en comprarme por IG. Ahora con una página que se ve profesional, las ventas por DM se triplicaron. La gente SÍ juzga por los números 🤷‍♀️✨
+      </div>
+    </div>
+
+    <!-- Facebook -->
+    <div class="testi-fb fade-up">
+      <div class="fb-header">
+        <div class="fb-avatar">M</div>
+        <div>
+          <div class="fb-name">Martín — Restaurante</div>
+          <div class="fb-meta">Hace 1 d · 🌐 Público</div>
+        </div>
+      </div>
+      <div class="fb-body">
+        Mi comida siempre fue buena, pero mi página de Facebook tenía 800 likes y la del local de enfrente 6,000. Adivinen a dónde iba la gente.<br><br>
+        Contraté a <strong>Conecta MX</strong>, ahora tengo 5,400 y las reservas por Messenger se duplicaron. La mejor inversión que he hecho para mi negocio 👏
+      </div>
+      <div class="fb-reactions">
+        <div><span class="fb-reaction-icons">👍😮❤️</span> Marta, Ana y 127 personas más</div>
+        <div>12 comentarios</div>
+      </div>
+      <div class="fb-actions">
+        <button class="fb-action-btn">👍 Me gusta</button>
+        <button class="fb-action-btn">💬 Comentar</button>
+        <button class="fb-action-btn">↗ Compartir</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- URGENCY STRIP -->
+<div class="urgency-strip">
+  <p>⚡ <span class="live-counter"><strong id="live-num">14</strong> negocios</span> hicieron su pedido en las últimas 24 horas — <strong>¿el tuyo ya está entre ellos?</strong></p>
+</div>
+
+<!-- REFERENCIAS -->
+<div class="refs-section" id="referencias">
+  <div class="refs-inner">
+    <div class="refs-header-row fade-up">
+      <div>
+        <div class="tag">Referencias verificadas</div>
+        <h2 class="section-title">Las pruebas están aquí.<br>Todas.</h2>
+        <p class="section-sub">"No pedimos que confíes en nuestra palabra — pedimos que veas los números."</p>
+      </div>
+      <div class="refs-counter">Mostrando <strong id="refs-shown">0</strong> de <strong id="refs-total">0</strong> referencias</div>
+    </div>
+    <div class="refs-grid" id="refs-grid"></div>
+    <button class="load-more-btn" id="load-more-btn" onclick="loadMore()">Cargar más referencias</button>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div class="faq-inner">
+    <div class="fade-up">
+      <div class="tag">Preguntas frecuentes</div>
+      <h2 class="section-title">Lo que todo emprendedor<br>pregunta antes de dar el paso.</h2>
+    </div>
+    <div class="faq-list" id="faq-list"></div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-section">
+  <div class="tag">El momento es ahora</div>
+  <h2>Tu competencia ya<br>está usando <em>esto.</em></h2>
+  <p>¿Cuánto tiempo más vas a esperar mientras los demás se ven más grandes que tú?</p>
+  <div class="cta-btns">
+    <a class="btn-wa" href="https://wa.me/526673994086?text=Hola,%20quiero%20crecer%20mi%20negocio%20🚀">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Escribirnos por WhatsApp
+    </a>
+    <a class="btn-store" href="https://agenciaconecta.com">Ver tienda →</a>
+  </div>
+  <p class="cta-micro">Sin contraseñas · Sin compromisos · Primera respuesta en minutos</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Conecta<span>MX</span></div>
+  <p>© 2025 Conecta MX — Centro de México</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <button class="modal-close" onclick="closeModal(event)">✕</button>
+  <img class="modal-img" id="modal-img" src="" alt="Referencia">
+</div>
+
+<script>
+// ─── IMÁGENES DE REFERENCIAS ───
+// Reemplaza estos links con los URLs directos de tus imágenes
+const BASE = "";
+const IMAGES = [
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.13%20AM.jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.13%20AM%20(1).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.13%20AM%20(2).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.13%20AM%20(3).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.13%20AM%20(4).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.13%20AM%20(5).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.14%20AM.jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.14%20AM%20(1).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.14%20AM%20(2).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.14%20AM%20(3).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.14%20AM%20(4).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.14%20AM%20(5).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.14%20AM%20(6).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.14%20AM%20(7).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.15%20AM.jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.15%20AM%20(1).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.15%20AM%20(2).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.15%20AM%20(3).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.15%20AM%20(4).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.15%20AM%20(5).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.15%20AM%20(6).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.15%20AM%20(7).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.16%20AM.jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.16%20AM%20(1).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.16%20AM%20(2).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.16%20AM%20(3).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.16%20AM%20(4).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.16%20AM%20(5).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.16%20AM%20(6).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.17%20AM.jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.17%20AM%20(1).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.17%20AM%20(2).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.17%20AM%20(3).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.17%20AM%20(4).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.17%20AM%20(5).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.17%20AM%20(6).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.17%20AM%20(7).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.18%20AM.jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.18%20AM%20(1).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.18%20AM%20(2).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.18%20AM%20(3).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.18%20AM%20(4).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.18%20AM%20(5).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.18%20AM%20(6).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.19%20AM.jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.19%20AM%20(1).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.19%20AM%20(2).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.19%20AM%20(3).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.19%20AM%20(4).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.19%20AM%20(5).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.19%20AM%20(6).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.19%20AM%20(7).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.19%20AM%20(8).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.20%20AM.jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.20%20AM%20(1).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.20%20AM%20(2).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.20%20AM%20(3).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.20%20AM%20(4).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.20%20AM%20(5).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.20%20AM%20(6).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.21%20AM.jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.21%20AM%20(1).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.21%20AM%20(2).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.21%20AM%20(3).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.21%20AM%20(4).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.21%20AM%20(5).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.21%20AM%20(6).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.21%20AM%20(7).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.21%20AM%20(8).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.22%20AM.jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.22%20AM%20(1).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.22%20AM%20(2).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.22%20AM%20(3).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.22%20AM%20(4).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.22%20AM%20(5).jpeg",
+  "WhatsApp%20Image%202026-05-28%20at%2011.35.22%20AM%20(6).jpeg",
+];
+  "https://i.imgur.com/Aplzv3H.jpg",
+  "https://i.imgur.com/9DGWaE8.jpg",
+  "https://i.imgur.com/5mr7ALs.jpg",
+  "https://i.imgur.com/21VkL0S.jpg",
+  "https://i.imgur.com/cGAskuY.jpg",
+  "https://i.imgur.com/NNDl7xf.jpg",
+  "https://i.imgur.com/92tCTOh.jpg",
+  "https://i.imgur.com/oKMPWjA.jpg",
+  "https://i.imgur.com/sQsaABZ.jpg",
+  "https://i.imgur.com/LHUtRvI.jpg",
+  "https://i.imgur.com/lP7pWjp.jpg",
+  "https://i.imgur.com/iHyX4Z8.jpg",
+  "https://i.imgur.com/jUAVth5.jpg",
+  "https://i.imgur.com/7w1qc5V.jpg",
+  "https://i.imgur.com/YuVf87Z.jpg",
+  "https://i.imgur.com/YJlRDQX.jpg",
+  "https://i.imgur.com/i2u1Q0Z.jpg",
+  "https://i.imgur.com/hRkcSUA.jpg",
+  "https://i.imgur.com/pAW6KPm.jpg",
+  "https://i.imgur.com/J2o2IXk.jpg",
+  "https://i.imgur.com/qe7WG3M.jpg",
+  "https://i.imgur.com/oWqHCMf.jpg",
+  "https://i.imgur.com/NdVFUdH.jpg",
+  "https://i.imgur.com/qI5rRay.jpg",
+  "https://i.imgur.com/iPie81s.jpg",
+  "https://i.imgur.com/zcOrQLP.jpg",
+  "https://i.imgur.com/U1Yl1fv.jpg",
+  "https://i.imgur.com/X0mC48B.jpg",
+  "https://i.imgur.com/kcdNoIA.jpg",
+  "https://i.imgur.com/qXihTl1.jpg",
+  "https://i.imgur.com/7ak1thk.jpg",
+  "https://i.imgur.com/wsmiG6m.jpg",
+  "https://i.imgur.com/TX0nU50.jpg",
+  "https://i.imgur.com/daD1FNi.jpg",
+  "https://i.imgur.com/E2m5oiO.jpg",
+  "https://i.imgur.com/0RBN7jc.jpg",
+  "https://i.imgur.com/64X2btE.jpg",
+  "https://i.imgur.com/QgdR9bu.jpg",
+];
+
+const BATCH = 24;
+let shown = 0;
+
+function loadMore() {
+  const grid = document.getElementById('refs-grid');
+  if (IMAGES.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--gray-400)">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 12px;display:block;opacity:.4"><rect x="6" y="6" width="36" height="36" rx="4"/><path d="M16 30l7-8 5 6 3-4 7 6"/><circle cx="18" cy="18" r="3"/></svg>
+      <p style="font-size:13px;letter-spacing:1px;text-transform:uppercase">Referencias por añadir</p>
+    </div>`;
+    document.getElementById('load-more-btn').style.display = 'none';
+    document.getElementById('refs-total').textContent = '—';
+    document.getElementById('refs-shown').textContent = '—';
+    return;
+  }
+  const end = Math.min(shown + BATCH, IMAGES.length);
+  for (let i = shown; i < end; i++) {
+    const card = document.createElement('div');
+    card.className = 'ref-card';
+    card.onclick = () => openImg(IMAGES[i]);
+    const img = document.createElement('img');
+    img.src = IMAGES[i];
+    img.alt = 'Referencia ' + (i + 1);
+    img.loading = 'lazy';
+    img.onerror = function() {
+      this.parentElement.innerHTML = `<div class="ref-placeholder"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="22" height="22" rx="3"/><path d="M9 18l5-6 4 5 2-3 5 4"/><circle cx="10" cy="10" r="2"/></svg><span>REF ${i+1}</span></div>`;
+    };
+    card.appendChild(img);
+    grid.appendChild(card);
+  }
+  shown = end;
+  document.getElementById('refs-shown').textContent = shown;
+  document.getElementById('refs-total').textContent = IMAGES.length;
+  if (shown >= IMAGES.length) document.getElementById('load-more-btn').style.display = 'none';
+}
+loadMore();
+
+function openImg(url) {
+  document.getElementById('modal-img').src = url;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal') || e.currentTarget.classList.contains('modal-close')) {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ─── UGC CARRUSEL ───
+const ugcTrack = document.getElementById('ugc-track');
+const ugcDotsContainer = document.getElementById('ugc-dots');
+let ugcCurrent = 0;
+const ugcTotal = 4;
+for (let i = 0; i < ugcTotal; i++) {
+  const dot = document.createElement('button');
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goUgc(i);
+  ugcDotsContainer.appendChild(dot);
+}
+function getUgcVisible() { return window.innerWidth <= 768 ? 1 : 5; }
+function moveUgc(dir) {
+  const max = ugcTotal - getUgcVisible();
+  ugcCurrent = Math.max(0, Math.min(ugcCurrent + dir, max));
+  updateUgc();
+}
+function goUgc(i) { ugcCurrent = i; updateUgc(); }
+function updateUgc() {
+  const cards = ugcTrack.querySelectorAll('.ugc-card');
+  if (!cards.length) return;
+  const w = cards[0].offsetWidth + 16;
+  ugcTrack.style.transform = `translateX(-${ugcCurrent * w}px)`;
+  document.querySelectorAll('#ugc-dots .dot').forEach((d, i) => d.classList.toggle('active', i === ugcCurrent));
+}
+window.addEventListener('resize', updateUgc);
+
+// ─── FAQ ───
+const faqs = [
+  { q: "¿Esto es una estafa? ¿Cómo sé que es real?", a: "Entendemos la desconfianza — hay muchos servicios malos ahí afuera. Conecta MX es una empresa mexicana con facturación real, soporte por WhatsApp y garantía de devolución al 100%. Llevamos más de 1,200 negocios atendidos y puedes ver sus resultados aquí mismo." },
+  { q: "¿Se va a notar? ¿No se ve raro un crecimiento repentino?", a: "No. La entrega es progresiva — tus seguidores llegan poco a poco durante horas, como si fuera crecimiento orgánico. Nadie va a notar la diferencia. Lo único que van a ver es una página que se ve profesional y confiable." },
+  { q: "¿Me pueden banear o suspender la cuenta?", a: "No. Jamás pedimos tu contraseña ni accedemos a tu cuenta. Solo necesitamos tu link público. No violamos ninguna política porque no tocamos tu perfil. En más de 1,200 pedidos no hemos tenido un solo caso de suspensión." },
+  { q: "¿Vale la pena para un negocio pequeño?", a: "Especialmente para negocios pequeños. Cuando alguien busca un salón, restaurante o tienda, lo primero que ve es cuántos seguidores tienes. Si tu competencia tiene 5,000 y tú 300, van a elegirlos aunque tu producto sea mejor. Esta inversión te pone al mismo nivel desde los primeros 15 minutos." },
+  { q: "¿Los seguidores se van a caer después?", a: "Los seguidores mexicanos son permanentes — se quedan. En el servicio global puede haber variaciones mínimas, pero siempre enviamos cantidad extra de respaldo para que nunca te quedes corto. Y si algo falla, nuestra garantía te cubre al 100%." },
+  { q: "¿Cuánto tarda en llegar mi pedido?", a: "La mayoría inicia en minutos y se completa en menos de 6 horas. Para pedidos de alto volumen puede extenderse un poco más, pero siempre te avisamos con tiempo." },
+];
+const faqList = document.getElementById('faq-list');
+faqs.forEach((f, i) => {
+  const item = document.createElement('div');
+  item.className = 'faq-item';
+  item.id = 'faq' + i;
+  item.innerHTML = `<div class="faq-q" onclick="toggleFaq(${i})">${f.q}<button class="faq-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 1v10M1 6h10"/></svg></button></div><div class="faq-a">${f.a}</div>`;
+  faqList.appendChild(item);
+});
+function toggleFaq(i) {
+  document.querySelectorAll('.faq-item').forEach((el, j) => { if (j !== i) el.classList.remove('open'); });
+  document.getElementById('faq' + i).classList.toggle('open');
+}
+
+// ─── LIVE COUNTER ───
+const liveEl = document.getElementById('live-num');
+function randomizeLive() {
+  const n = Math.floor(Math.random() * 8) + 10;
+  liveEl.textContent = n;
+  setTimeout(randomizeLive, Math.random() * 30000 + 20000);
+}
+setTimeout(randomizeLive, 8000);
+
+// ─── SCROLL ANIMATIONS ───
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
